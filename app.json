@@ -1,0 +1,7 @@
+{
+    "name": "Media",
+    "text": "Videos from the SD card",
+    "accent": "#8a4cd0",
+    "icon": "assets/icon.png",
+    "largeIcon": "assets/icon-large.png"
+}

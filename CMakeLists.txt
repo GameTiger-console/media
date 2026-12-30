@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.13)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+# The GameTiger SDK: the board, the engine, the list of files and the slot for programs
+if(NOT EXISTS ${CMAKE_CURRENT_LIST_DIR}/sdk/gametiger.cmake)
+    message(FATAL_ERROR "The submodule sdk is missing. Run: git submodule update --init sdk")
+endif()
+include(${CMAKE_CURRENT_LIST_DIR}/sdk/gametiger.cmake)
+include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)
+project(gametiger_media LANGUAGES C CXX ASM)
+pico_sdk_init()
+
+set(SOURCES src/registry.cpp src/icons.cpp src/engine/video.cpp src/screens/videofiles.cpp src/screens/videoscreen.cpp)
+add_executable(gametiger_media ${SOURCES})
+set_source_files_properties(${SOURCES} PROPERTIES COMPILE_OPTIONS "-Wall;-Wextra;-Wno-unused-parameter")
+target_include_directories(gametiger_media PRIVATE src assets)
+gametiger_app(gametiger_media)
